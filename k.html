@@ -1,0 +1,206 @@
+# Create a downloadable HTML file for the user
+html = r"""<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trang giới thiệu ngắn | Mẫu nhúng Canva</title>
+<style>
+:root{
+  --bg: #0f172a; /* slate-900 */
+  --card: rgba(255,255,255,.08);
+  --accent: #22c55e; /* green-500 */
+  --text: #e5e7eb; /* gray-200 */
+  --muted: #94a3b8; /* slate-400 */
+  --shadow: 0 10px 30px rgba(0,0,0,.35);
+  --radius: 18px;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  color: var(--text);
+  background: radial-gradient(1200px 600px at 20% -20%, #1d4ed8 0, transparent 60%),
+              radial-gradient(900px 500px at 120% 0%, #a855f7 0, transparent 50%),
+              var(--bg);
+  display:grid;
+  place-items:center;
+  padding:32px;
+}
+.container{
+  width:min(980px, 100%);
+  display:grid;
+  gap:24px;
+}
+.header{
+  display:grid;
+  gap:16px;
+  text-align:center;
+}
+.logo{
+  width:72px; height:72px;
+  margin:0 auto 8px;
+  border-radius:20px;
+  background: linear-gradient(135deg, #22c55e, #14b8a6);
+  display:grid; place-items:center;
+  box-shadow: var(--shadow);
+}
+.logo svg{width:40px; height:40px; fill:white}
+h1{
+  margin:0;
+  font-size:clamp(28px, 4vw, 40px);
+  letter-spacing: .3px;
+}
+.lead{
+  margin:0 auto;
+  max-width: 58ch;
+  color: var(--muted);
+  font-size: clamp(14px, 2.2vw, 18px);
+}
+.grid{
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+  gap:16px;
+}
+.card{
+  background: var(--card);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: var(--radius);
+  padding:20px;
+  box-shadow: var(--shadow);
+  display:grid; gap:10px;
+}
+.card h3{margin:0; font-size:18px}
+.card p{margin:0; color: var(--muted)}
+.cta{
+  display:flex; flex-wrap:wrap; gap:12px; justify-content:center; align-items:center;
+  margin-top: 8px;
+}
+.button{
+  appearance:none; border:0; padding:14px 18px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  color: #06220f; font-weight: 700;
+  cursor:pointer; text-decoration:none;
+  box-shadow: var(--shadow);
+  transition: transform .12s ease, filter .12s ease;
+}
+.button:focus-visible{outline: 3px solid #86efac; outline-offset: 2px}
+.button:hover{ transform: translateY(-2px); filter: brightness(1.05)}
+.button.secondary{
+  background: transparent; color: var(--text); font-weight:600;
+  border:1px solid rgba(255,255,255,.25);
+}
+.links{
+  display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top: 6px;
+}
+.linkchip{
+  padding:10px 14px; border-radius:999px; background: rgba(255,255,255,.08);
+  border:1px dashed rgba(255,255,255,.2); text-decoration:none; color:var(--text);
+  font-weight:600;
+}
+.footer{
+  text-align:center; color: var(--muted); font-size: 13px
+}
+details{
+  background: rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.18);
+  border-radius: var(--radius);
+  padding: 12px 16px;
+}
+summary{cursor:pointer; font-weight:700}
+@media (prefers-reduced-motion: reduce){
+  .button{transition:none}
+}
+</style>
+</head>
+<body>
+  <main class="container" role="main">
+    <header class="header">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" role="img" aria-label="Logo">
+          <path d="M12 2l3.09 6.26L22 9.27l-5 4.9L18.18 22 12 18.56 5.82 22 7 14.17l-5-4.9 6.91-1.01L12 2z"/>
+        </svg>
+      </div>
+      <h1>Xin chào, mình là <span style="color:#86efac">Tên Bạn</span> 👋</h1>
+      <p class="lead">Một mẫu trang web 1 file, thân thiện với Canva. Không dùng thư viện ngoài, tương thích iframe, dễ đổi màu & nội dung. Dùng làm giới thiệu cá nhân, link-in-bio, portfolio mini,…</p>
+      <div class="cta" role="group" aria-label="Hành động">
+        <a class="button" href="#lien-he">Liên hệ ngay</a>
+        <a class="button secondary" href="#gioi-thieu">Xem thêm</a>
+      </div>
+      <div class="links" aria-label="Liên kết nhanh">
+        <a class="linkchip" href="#" target="_blank" rel="noopener">GitHub</a>
+        <a class="linkchip" href="#" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="linkchip" href="#" target="_blank" rel="noopener">YouTube</a>
+      </div>
+    </header>
+
+    <section class="grid" id="gioi-thieu" aria-labelledby="features-title">
+      <h2 id="features-title" style="position:absolute;left:-9999px">Điểm nổi bật</h2>
+      <article class="card">
+        <h3>⚡ Nhanh & gọn</h3>
+        <p>1 file HTML duy nhất — phù hợp embed vào Canva, Notion, hay iframe.</p>
+      </article>
+      <article class="card">
+        <h3>🎨 Dễ tuỳ biến</h3>
+        <p>Đổi màu ở <code>:root</code>, thêm thẻ <code>.card</code> là có thêm mục.</p>
+      </article>
+      <article class="card">
+        <h3>🛡️ An toàn</h3>
+        <p>Không dùng script bên ngoài; tôn trọng <em>prefers-reduced-motion</em>.</p>
+      </article>
+    </section>
+
+    <section class="card" id="lien-he" aria-labelledby="contact-title">
+      <h2 id="contact-title" style="margin:0 0 6px">Liên hệ</h2>
+      <p class="lead" style="max-width:none">Điền form dưới đây (giả lập). Khi dùng thật, thay bằng link Google Form hoặc email.</p>
+      <form action="#" method="get" onsubmit="return false" aria-label="Form liên hệ">
+        <div class="grid" style="grid-template-columns:1fr 1fr">
+          <label class="card" style="gap:6px">
+            <span>Họ tên</span>
+            <input name="name" required placeholder="Ví dụ: Khánh Minh" style="border-radius:12px;padding:12px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.2);color:var(--text)"/>
+          </label>
+          <label class="card" style="gap:6px">
+            <span>Email</span>
+            <input name="email" type="email" required placeholder="ban@example.com" style="border-radius:12px;padding:12px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.2);color:var(--text)"/>
+          </label>
+        </div>
+        <label class="card" style="gap:6px;margin-top:12px">
+          <span>Nội dung</span>
+          <textarea name="msg" rows="4" placeholder="Mình muốn hợp tác về…" style="border-radius:12px;padding:12px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.2);color:var(--text);resize:vertical"></textarea>
+        </label>
+        <div class="cta">
+          <button class="button" type="submit">Gửi</button>
+          <a class="button secondary" href="mailto:you@example.com">Email trực tiếp</a>
+        </div>
+      </form>
+    </section>
+
+    <details class="card">
+      <summary>Hướng dẫn nhúng vào Canva</summary>
+      <ol>
+        <li>Mở Canva → <strong>Apps</strong> → tìm <strong>HTML</strong> (hoặc <strong>Embed</strong>).</li>
+        <li><em>Cách 1</em>: Dùng app HTML và dán toàn bộ mã này.</li>
+        <li><em>Cách 2</em>: Host file này (GitHub Pages/Netlify), rồi dùng app Embed và dán URL.</li>
+        <li>Kéo thả để chỉnh kích thước khung embed trong thiết kế của bạn.</li>
+      </ol>
+    </details>
+
+    <footer class="footer">
+      © <span id="y">2025</span> • Mẫu nhúng Canva — đổi tên trong &lt;title&gt;
+    </footer>
+  </main>
+<script>
+  // Chỉ dùng JS nhẹ; nếu Canva chặn script, phần còn lại vẫn hoạt động.
+  (function(){try{
+    document.getElementById('y').textContent = new Date().getFullYear();
+  }catch(e){/* no-op */}})();
+</script>
+</body>
+</html>"""
+path = "/mnt/data/canva-embed-sample.html"
+with open(path, "w", encoding="utf-8") as f:
+    f.write(html)
+print(f"Saved to {path}")
